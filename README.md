@@ -190,3 +190,19 @@ If you need installation help or want to report issues and suggestions, you can 
 ## License
 
 This project is licensed under `AGPL-3.0`. See [`LICENSE`](./LICENSE) for the full text.
+
+
+## API Design Principles
+
+These principles guide every AstrBot-desktop API change.
+
+1. **RESTful URLs** — nouns for resources, HTTP verbs for actions
+2. **JSON by default** — no XML; use problem+json for errors
+3. **Filter, sort, paginate** — every list endpoint supports `?filter=`, `?sort=`, `?limit=`
+4. **Stateless** — no server-side sessions; tokens only
+5. **Idempotent writes** — `PUT` / `DELETE` safe to retry; `POST` uses `Idempotency-Key`
+6. **Version in path** — `/api/v1/items`, `/api/v2/items` (no query-param versioning)
+7. **Rate limit everything** — public endpoints get capped; retry with backoff
+8. **Deprecate gracefully** — add `Sunset` header, support at least one minor release
+
+Violation? Open a PR review comment.
